@@ -1,0 +1,70 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+
+require __DIR__ . '/../src/Audit.php';
+
+use GtmAntiPatternAudit\Audit;
+
+function usage(): void
+{
+    fwrite(STDOUT, <<<TXT
+Usage:
+  bin/audit list [--traits]          print the seven anti-patterns, how each sounds in a standup, and its cure
+  bin/audit check                    ask yes/no for each pattern on stdin, then print the score and cures
+  bin/audit score FILE.json          score a JSON object of {"pattern-id": true|false}
+  bin/audit ids                      print the pattern ids
+
+TXT);
+}
+
+$cmd = $argv[1] ?? '';
+switch ($cmd) {
+    case 'list':
+        if (in_array('--traits', $argv, true)) {
+            echo "How to spot one in your own team:\n";
+            foreach (Audit::traits() as $t) {
+                echo "  - $t\n";
+            }
+            echo "\n";
+        }
+        foreach (Audit::patterns() as $i => $p) {
+            printf("%d. %s\n   Symptom:  %s\n   Standup:  %s\n   Cure:     %s\n\n", $i + 1, $p['name'], $p['symptom'], $p['heard'], $p['cure']);
+        }
+        exit(0);
+    case 'ids':
+        echo implode("\n", array_column(Audit::patterns(), 'id')), "\n";
+        exit(0);
+    case 'check':
+        $answers = [];
+        foreach (Audit::patterns() as $p) {
+            do {
+                fwrite(STDOUT, sprintf("%s. Heard in your standups: %s  [y/n] ", $p['name'], $p['heard']));
+                $line = fgets(STDIN);
+                if ($line === false) {
+                    fwrite(STDERR, "\ninput ended before every pattern was answered\n");
+                    exit(2);
+                }
+                $a = Audit::yesNo($line);
+            } while ($a === null);
+            $answers[$p['id']] = $a;
+        }
+        echo "\n", Audit::report(Audit::score($answers));
+        exit(0);
+    case 'score':
+        $file = $argv[2] ?? '';
+        if ($file === '' || !is_file($file)) {
+            fwrite(STDERR, "score needs a JSON file\n");
+            exit(2);
+        }
+        $data = json_decode((string) file_get_contents($file), true);
+        if (!is_array($data)) {
+            fwrite(STDERR, "not a JSON object: $file\n");
+            exit(2);
+        }
+        echo Audit::report(Audit::score($data));
+        exit(0);
+    default:
+        usage();
+        exit($cmd === '' || $cmd === 'help' || $cmd === '--help' ? 0 : 2);
+}
