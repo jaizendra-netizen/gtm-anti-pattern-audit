@@ -1,0 +1,10 @@
+{
+  "name": "gtm-anti-pattern-audit",
+  "description": "PHP CLI of the seven named GTM anti-patterns: the standup test, scoring (healthy, drag, borrowed time) and the cure for each pattern you recognise. No dependencies.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gtm-anti-pattern-audit | OneGTMLab</title>
+<meta name="description" content="PHP CLI of the seven named GTM anti-patterns: the standup test, scoring (healthy, drag, borrowed time) and the cure for each pattern you recognise. No dependencies.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">gtm-anti-pattern-audit</h1>
+<p dir="auto">A PHP command-line version of the <strong>standup test</strong> from the post<br>
+<a href="https://www.onegtmlab.dev/blog/gtm-anti-patterns-seven-failures-nobody-bothered-to-name">GTM Anti-Patterns: Seven Failures Nobody Bothered to Name</a>.<br>
+The post's argument is that "our pipeline is weak" is a mood you cannot assign, while "we are running MQL Theatre" is a problem<br>
+statement with a symptom, a root cause and a first action. This tool holds the seven named patterns, how each sounds when you hear<br>
+it in a standup, and its cure, and it scores how many your team recognises. PHP 8.0+, no dependencies.</p>
+<h2 dir="auto">The seven patterns</h2>
+<p dir="auto"><code class="notranslate">mql-theatre</code>, <code class="notranslate">persona-tax</code>, <code class="notranslate">activity-olympics</code>, <code class="notranslate">tetris</code>, <code class="notranslate">calendar-cosplay</code>, <code class="notranslate">founders-tunnel</code>, <code class="notranslate">hope-based-outbound</code><br>
+(print them with <code class="notranslate">bin/audit list</code>; <code class="notranslate">bin/audit list --traits</code> adds the four traits that mark an anti-pattern: it produces motion<br>
+not outcomes, it survives because a metric moves, everyone senses something is off but nobody can point at it, and the next hire<br>
+copies it because it looks like process).</p>
+<h2 dir="auto">Use</h2>
+<p dir="auto">Answer yes or no for each pattern, as you heard it in your own team's standups:</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">bin/audit check</pre></div>
+<p dir="auto">or keep the answers in a file (<code class="notranslate">{"pattern-id": true|false}</code>) and score it:</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">bin/audit score examples/answers.json</pre></div>
+<pre class="notranslate"><code class="notranslate">Recognised 3 of 7: drag
+Three to four is drag: you are working harder for the same output.
+
+MQL Theatre
+  Symptom: Marketing reports MQL counts that revenue does not trust.
+  Heard as: "We hit 1,200 MQLs this month, up 40 percent."
+  Cure: Replace the MQL line with signals-acted-on and pipeline-influenced. ...
+</code></pre>
+<p dir="auto">The bands are the post's: one to two recognised is healthy (every team has some), three to four is drag, five or more means the<br>
+pipeline is running on borrowed time. The report prints the cure only for the patterns you recognised. The code never decides<br>
+whether a pattern is present: a person answers, the tool counts, so the judgment stays with someone who has heard the standup.<br>
+Unknown pattern ids in a file are reported and ignored.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">php tests/run.php</pre></div>
+<p dir="auto">MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/gtm-anti-pattern-audit">github.com/jaizendra-netizen/gtm-anti-pattern-audit</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
